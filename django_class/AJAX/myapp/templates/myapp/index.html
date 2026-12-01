@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+</head>
+<body>
+    <h1>Ajax </h1>
+    <input type="text" name="q" id="q" onkeyup="test()">
+    <div id="model"></div>
+
+    <hr>
+    <br>
+
+    <select name="countries" id="countries">
+        <option>Select Country</option>
+    </select>
+
+    <script>
+        const test = function () {
+            const q = $("#q").val();
+            $.get("test", {q}, function(rt) {
+                $("#model").html(rt)
+            })
+        }
+
+        $(document).ready(function(){
+            $.ajax({
+                url: "http://127.0.0.1:8000/countries",
+                method: 'GET',
+                headers: {
+                    'content-Type': 'application/json',
+                },
+                success: function(response) {
+                    console.log(response)
+                },
+                error: function(error) {
+                    console.log(`Error: ${error}`)
+                }
+            })
+        })
+    </script>
+</body>
+</html>
